@@ -1,0 +1,15 @@
+@startuml
+
+actor actor
+actor GetFile
+actor PostFile
+actor -> PingController: ping()
+actor <- PingController: (200) "pong"
+
+GetFile -> FileController: getFile()
+GetFile <- FileController: (200) FileResponseDto
+
+PostFile -> FileController: saveFile()
+PostFile <- FileController: (200) UuidResponseDto
+
+@enduml

@@ -1,0 +1,53 @@
+@startuml
+
+database dbFileManager
+
+[PingController] as pingC
+[FileController] as fileC
+[SaveFileService] as saveFileS
+[GetFileService] as getFileS
+[FileSystemService] as fileSystemS
+[HashService] as hashS
+[MimeTypeService] as mimetypeS
+[ArchiveRepositoryJpa] as archiveJpa
+
+pingC -right- [Ping]
+
+saveFileS -up- saveFile
+
+mimetypeS -up- getMimeType
+
+
+hashS -left- getSha256String
+hashS -down- checkMd5Hash
+hashS -down- checkSha256Hash
+
+
+getFileS -right- getFileById
+
+fileSystemS -down- exists
+fileSystemS -down- readAllBytes
+fileSystemS -down- createDirectories
+fileSystemS -down- write
+
+archiveJpa -right- save
+archiveJpa -up- findByHashSha256
+archiveJpa -up- findById
+
+getMimeType )-up- saveFileS
+saveFile )-up- fileC
+getSha256String )-right- saveFileS
+checkMd5Hash )-down- saveFileS
+checkSha256Hash )-down- saveFileS
+getSha256String )-right- getFileS
+getFileById )-right- fileC
+exists )-down- getFileS
+readAllBytes )-down- getFileS
+createDirectories )-right- saveFileS
+write )-up- saveFileS
+dbFileManager )-up- archiveJpa
+save )-right- saveFileS
+findByHashSha256 )-up- saveFileS
+findById )-up- getFileS
+
+@enduml

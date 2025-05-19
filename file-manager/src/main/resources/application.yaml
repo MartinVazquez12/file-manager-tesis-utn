@@ -1,0 +1,61 @@
+server:
+  port: 8080
+
+app:
+  name: FileManager
+  desc: Demo FileManger
+  version: 1.0.0
+  url: http://localhost:8080
+  dev-name: Grupo 7
+  dev-email: "-"
+  file-storage-path: ${FILE_STORAGE_PATH:../files/}
+
+spring:
+  application:
+    name: file-manager
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/dbfilemanager}
+    username: ${SPRING_DATASOURCE_USERNAME:filemanager}
+    password: ${SPRING_DATASOURCE_PASSWORD:123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.MySQLDialect
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+    show-sql: true
+    defer-datasource-initialization: true
+
+springdoc:
+  api-docs:
+    path: /docs
+    enabled: true
+  show-actuator: true
+  swagger-ui:
+    disable-swagger-default-url: true
+    path: /docs-ui
+    enabled: true
+  packages-to-scan: ar.edu.utn.frc.tup.lc.iv.controllers
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"  # Exponer los endpoints de health y prometheus
+  endpoint:
+    health:
+      show-details: always  # Mostrar detalles completos en el endpoint de salud
+    prometheus:
+      enabled: true # Habilitar el endpoint de métricas para Prometheus
+
+logging:
+  level:
+    org:
+      hibernate:
+        SQL: DEBUG
+        type:
+          descriptor:
+            sql:
+              BasicBinder: trace
